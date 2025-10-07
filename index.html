@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaitun Education Hub</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Online Examination</h1>
+            <p class="subtitle">Conducted by Zaitun Education Hub</p>
+        </header>
+
+        <div class="content">
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas" class="canvas-overlay"></canvas>
+                </div>
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-primary">
+                        <span>▶</span> Start Monitoring
+                    </button>
+                    <button id="stopBtn" class="btn btn-danger">
+                        <span>⏹</span> Stop Monitoring
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-container">
+                <h2 class="stats-title">Exam Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Current People Count</div>
+                        <div id="peopleCount" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Detection Confidence</div>
+                        <div id="confidence" class="stat-value">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Monitoring Time</div>
+                        <div id="monitoringTime" class="stat-value">0:00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Violations Detected</div>
+                        <div id="violations" class="stat-value">0</div>
+                    </div>
+                </div>
+                <div id="statusIndicator" class="status-indicator status-ok">
+                    ✅ Exam integrity maintained
+                </div>
+            </div>
+        </div>
+
+        <div class="alerts-container">
+            <h2 class="alerts-title">Security Alerts</h2>
+            <div id="alertLog" class="alert-log">
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>How to Use</h2>
+            <ol>
+                <li>Allow camera access when prompted</li>
+                <li>Click "Start Monitoring" to begin the exam session</li>
+                <li>Ensure only one person is visible in the camera frame</li>
+                <li>The system will alert you if additional people are detected</li>
+                <li>Click "Stop Monitoring" when the exam is complete</li>
+            </ol>
+        </div>
+
+        <footer>
+            <p>Online Examination &copy; 2025 | Powered by Zaitun Education Hub</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
